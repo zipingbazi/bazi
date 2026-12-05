@@ -4,7 +4,7 @@
 
 **仅供娱乐与文化参考，不构成任何医疗、法律、投资或人生建议。**
 
-在线demo：<https://aa2370524535-prog.github.io/bazi/>
+在线 demo：<https://zipingbazi.github.io/bazi/>
 
 ## 功能
 
