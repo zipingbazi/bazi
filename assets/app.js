@@ -46,6 +46,26 @@
   };
 
   /* ------------------------------------------------------------------ *
+   *  会员配置（上线前改这里：价格、客服、收款码）
+   * ------------------------------------------------------------------ */
+
+  var MEMBER = {
+    price: '98',
+    periodDays: 365,
+    contact: '微信：请替换为你的客服号',
+    qrSrc: 'assets/qr.png',
+    benefits: [
+      '十步大运 × 逐年流年明细表（干支 / 十神 / 空亡）',
+      '每步大运的精确交运日期',
+      '十神分布统计（天干 + 地支本气）',
+      '喜用神与忌神完整推导',
+      '后续新增报告功能自动解锁'
+    ]
+  };
+
+  var LS_KEY = 'bazi_member_until';
+
+  /* ------------------------------------------------------------------ *
    *  工具函数
    * ------------------------------------------------------------------ */
 
@@ -115,6 +135,156 @@
     else xiyong = [I_SHENG[dayWx], I_KE[dayWx]];
 
     return { score: score, label: label, short: short, dayWx: dayWx, xiyong: xiyong };
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  会员：状态、激活、高级报告
+   * ------------------------------------------------------------------ */
+
+  var SS_GROUP = {
+    比肩: '比劫', 劫财: '比劫', 正印: '印', 偏印: '印', 食神: '食伤', 伤官: '食伤',
+    正财: '财', 偏财: '财', 正官: '官杀', 七杀: '官杀'
+  };
+  var SS_KEYS = ['比劫', '印', '食伤', '财', '官杀'];
+
+  function memberUntil() {
+    var v = null;
+    try { v = localStorage.getItem(LS_KEY); } catch (e) { return 0; }
+    var t = v ? Date.parse(v) : 0;
+    return isNaN(t) ? 0 : t;
+  }
+
+  function isMember() { return memberUntil() > Date.now(); }
+
+  function sha256Hex(str) {
+    var data = new TextEncoder().encode(str);
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+
+  function xiyongSets(strength) {
+    var d = strength.dayWx;
+    var xi, ji, reason;
+    if (strength.short === '身强') {
+      xi = [I_SHENG[d], I_KE[d], KE_ME[d]];
+      ji = [SHENG_ME[d], d];
+      reason = '身强者宜泄、宜克、宜耗，把力量导向输出与实际事务更顺。';
+    } else if (strength.short === '身弱') {
+      xi = [SHENG_ME[d], d];
+      ji = [I_SHENG[d], I_KE[d], KE_ME[d]];
+      reason = '身弱者宜扶、宜助，多借环境与他人的力，不宜再重耗。';
+    } else {
+      xi = [I_SHENG[d], I_KE[d]];
+      ji = [];
+      reason = '中和之局，行运流年的影响相对温和，顺势调候即可。';
+    }
+    return { xi: xi, ji: ji, reason: reason };
+  }
+
+  function advancedCards(ec, yun, dayGan, strength) {
+    var nowYear = new Date().getFullYear();
+    var all = yun.getDaYun();
+
+    /* ---- 逐运流年 ---- */
+    var dyGroups = all.filter(function (d) { return d.getGanZhi(); }).map(function (d) {
+      var cur = nowYear >= d.getStartYear() && nowYear <= d.getEndYear();
+      var rows = d.getLiuNian().map(function (ln) {
+        var gz = ln.getGanZhi();
+        var ss = LunarUtil.SHI_SHEN[dayGan + gz.charAt(0)] || '—';
+        var curLn = ln.getYear() === nowYear;
+        return '<tr' + (curLn ? ' class="is-now"' : '') + '>' +
+          '<td>' + ln.getYear() + '</td>' +
+          '<td>' + ln.getAge() + '</td>' +
+          '<td><b>' + gz + '</b></td>' +
+          '<td>' + esc(ss) + '</td>' +
+          '<td>' + esc(ln.getXunKong()) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      return '<details' + (cur ? ' open' : '') + '>' +
+        '<summary>' + d.getGanZhi() + ' 运 · ' + d.getStartYear() + '–' + d.getEndYear() +
+          '（' + d.getStartAge() + '–' + d.getEndAge() + '岁）' + (cur ? ' · 当前' : '') + '</summary>' +
+        '<div class="table-scroll"><table class="ln-table">' +
+          '<thead><tr><th>流年</th><th>年龄</th><th>干支</th><th>十神</th><th>空亡</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table></div>' +
+      '</details>';
+    }).join('');
+
+    /* ---- 交运日期 ---- */
+    var startSolar = yun.getStartSolar();
+    var jiaoRows = all.filter(function (d) { return d.getGanZhi(); }).map(function (d, i) {
+      var y = startSolar.getYear() + i * 10;
+      var date = y + '-' + pad(startSolar.getMonth()) + '-' + pad(startSolar.getDay());
+      return '<tr><td>' + d.getGanZhi() + '</td><td>' + d.getStartAge() + '岁</td><td>' + date + ' 前后</td></tr>';
+    }).join('');
+
+    /* ---- 十神统计 ---- */
+    var ssList = [
+      ec.getYearShiShenGan(), ec.getMonthShiShenGan(), '日主', ec.getTimeShiShenGan(),
+      ec.getYearShiShenZhi()[0], ec.getMonthShiShenZhi()[0], ec.getDayShiShenZhi()[0], ec.getTimeShiShenZhi()[0]
+    ];
+    var ssCount = { 比劫: 0, 印: 0, 食伤: 0, 财: 0, 官杀: 0 };
+    ssList.forEach(function (s) {
+      var g = SS_GROUP[s];
+      if (g) ssCount[g]++;
+    });
+    var ssMax = Math.max.apply(null, SS_KEYS.map(function (k) { return ssCount[k]; })) || 1;
+    var ssBars = SS_KEYS.map(function (k) {
+      return '<div class="wx-row">' +
+        '<span class="wx-name">' + k + '</span>' +
+        '<span class="wx-bar"><i style="width:' + (ssCount[k] / ssMax * 100) + '%;background:#a8341f"></i></span>' +
+        '<span class="wx-count">' + ssCount[k] + '</span>' +
+      '</div>';
+    }).join('');
+
+    /* ---- 喜忌 ---- */
+    var sets = xiyongSets(strength);
+    var tag = function (w, cls) {
+      return '<span class="wx-tag ' + cls + '" style="border-color:' + WX_COLOR[w] + ';color:' + WX_COLOR[w] + '">' + w + '</span>';
+    };
+    var xiTags = sets.xi.map(function (w) { return tag(w, 'xi'); }).join(' ');
+    var jiTags = sets.ji.length ? sets.ji.map(function (w) { return tag(w, 'ji'); }).join(' ') : '<span class="muted">无</span>';
+
+    return '' +
+      '<section class="card">' +
+        '<h2>大运流年明细 <span class="muted">· 会员</span></h2>' +
+        '<div class="dy-groups">' + dyGroups + '</div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>交运日期 <span class="muted">· 会员</span></h2>' +
+        '<div class="table-scroll"><table class="ln-table">' +
+          '<thead><tr><th>大运</th><th>起运年龄</th><th>交运时间</th></tr></thead>' +
+          '<tbody>' + jiaoRows + '</tbody>' +
+        '</table></div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>十神分布 <span class="muted">· 会员</span></h2>' +
+        ssBars +
+        '<div class="wx-summary">按四处天干与四处地支本气统计，日主本身计为比肩。某一类偏多时，对应的行事风格也会更突出。</div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>喜用与忌神 <span class="muted">· 会员</span></h2>' +
+        '<p><b>喜用</b>：' + xiTags + '</p>' +
+        '<p><b>忌神</b>：' + jiTags + '</p>' +
+        '<p class="fine">' + sets.reason + '以上为按日主强弱推导的简化结论，仅供娱乐参考。</p>' +
+      '</section>';
+  }
+
+  function memberZone(inner) {
+    var locked = !isMember();
+    return '<div class="member-zone' + (locked ? ' locked' : '') + '" id="member-zone">' + inner +
+      '<div class="member-overlay">' +
+        '<div class="overlay-inner">' +
+          '<p class="overlay-title">会员内容</p>' +
+          '<p class="overlay-desc">逐运流年明细、交运日期、十神分布与喜忌推导</p>' +
+          '<button type="button" class="btn-main btn-member" data-open-member>开通会员 ¥' + MEMBER.price + ' / 年</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   /* ------------------------------------------------------------------ *
@@ -257,7 +427,8 @@
         '<p class="fine">以上内容由传统命理规则自动生成，仅供娱乐与文化参考，不构成任何医疗、法律、投资或人生建议。命由己造，事在人为。</p>' +
       '</section>';
 
-    return overview + pillars + wxCard + dyCard + comment;
+    return overview + pillars + wxCard + dyCard + comment +
+      memberZone(advancedCards(ec, yun, dayGan, strength));
   }
 
   function meta(k, v) {
@@ -384,6 +555,110 @@
     errorEl.hidden = false;
     resultEl.hidden = true;
   }
+
+  /* ------------------------------------------------------------------ *
+   *  会员弹窗与激活
+   * ------------------------------------------------------------------ */
+
+  var modal = $('#member-modal');
+  var codeInput = $('#code-input');
+  var codeBtn = $('#code-btn');
+  var codeMsgEl = $('#code-msg');
+
+  function openMember() {
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (codeInput) codeInput.focus();
+  }
+
+  function closeMember() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function codeMsg(text, ok) {
+    codeMsgEl.textContent = text;
+    codeMsgEl.hidden = false;
+    codeMsgEl.classList.toggle('ok', !!ok);
+  }
+
+  function refreshMemberUI() {
+    var zone = $('#member-zone');
+    if (zone) zone.classList.toggle('locked', !isMember());
+    renderChip();
+  }
+
+  function renderChip() {
+    var chip = $('#member-chip');
+    if (!chip) return;
+    if (isMember()) {
+      var days = Math.ceil((memberUntil() - Date.now()) / 864e5);
+      chip.textContent = '会员 · 剩 ' + days + ' 天';
+      chip.classList.add('is-member');
+    } else {
+      chip.textContent = '开通会员';
+      chip.classList.remove('is-member');
+    }
+  }
+
+  function submitCode() {
+    var v = (codeInput.value || '').trim().toUpperCase();
+    codeMsgEl.hidden = true;
+    if (!v) return codeMsg('请输入激活码。', false);
+    if (!(window.crypto && window.crypto.subtle)) {
+      return codeMsg('当前环境不支持激活，请通过 https 页面操作。', false);
+    }
+    sha256Hex(v).then(function (h) {
+      var list = window.MEMBER_CODE_HASHES || [];
+      if (list.indexOf(h) === -1) return codeMsg('激活码无效，请核对后重试。', false);
+      var until = new Date(Date.now() + MEMBER.periodDays * 864e5);
+      try {
+        localStorage.setItem(LS_KEY, until.toISOString());
+      } catch (e) {
+        return codeMsg('浏览器禁止本地存储，激活失败。', false);
+      }
+      codeMsg('激活成功，有效期至 ' + until.toLocaleDateString('zh-CN'), true);
+      refreshMemberUI();
+      setTimeout(closeMember, 1200);
+    }).catch(function () {
+      codeMsg('激活失败，请重试。', false);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open-member]')) { openMember(); return; }
+    if (e.target.closest('[data-close-member]') || e.target === modal) closeMember();
+  });
+
+  if (codeBtn) codeBtn.addEventListener('click', submitCode);
+  if (codeInput) {
+    codeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitCode(); }
+    });
+  }
+
+  (function initMemberUI() {
+    var priceEl = $('#member-price');
+    if (priceEl) priceEl.textContent = '¥' + MEMBER.price + ' / 年';
+    var contactEl = $('#contact-text');
+    if (contactEl) contactEl.textContent = MEMBER.contact;
+    var listEl = $('#benefit-list');
+    if (listEl) {
+      listEl.innerHTML = MEMBER.benefits.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+    }
+    var qr = $('#pay-qr');
+    var qrMissing = $('#qr-missing');
+    if (qr && qrMissing) {
+      if (!MEMBER.qrSrc) {
+        qr.hidden = true;
+      } else {
+        qr.addEventListener('load', function () { qrMissing.hidden = true; });
+        qr.addEventListener('error', function () { qr.hidden = true; qrMissing.hidden = false; });
+        qr.src = MEMBER.qrSrc;
+      }
+    }
+    renderChip();
+  })();
 
   /* 默认填一个示例日期，方便首次打开就能试 */
   dateInput.value = '1990-05-15';

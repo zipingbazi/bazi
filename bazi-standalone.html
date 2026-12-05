@@ -560,6 +560,223 @@ select:focus {
   .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
 }
 
+/* ---------- member ---------- */
+
+.member-chip {
+  margin-left: auto;
+  flex: none;
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 253, 247, .72);
+  color: var(--seal);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .08em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.member-chip:hover { background: var(--seal-soft); border-color: var(--seal); }
+.member-chip.is-member { color: var(--gold); border-color: var(--gold); }
+
+.member-zone { position: relative; }
+.member-zone.locked > section { filter: blur(7px); pointer-events: none; user-select: none; }
+.member-zone.locked > section:not(:first-child) { display: none; }
+
+.member-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(245, 239, 227, .15), rgba(245, 239, 227, .9));
+}
+
+.member-zone.locked .member-overlay { display: flex; }
+
+.overlay-inner { text-align: center; padding: 24px; }
+.overlay-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: .14em;
+  margin: 0 0 6px;
+  color: var(--seal);
+}
+.overlay-desc { margin: 0 0 16px; font-size: 13px; color: var(--ink-2); }
+.btn-member { padding: 11px 26px; font-size: 15px; letter-spacing: .12em; text-indent: .12em; }
+
+.dy-groups details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.dy-groups summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  list-style: none;
+}
+
+.dy-groups summary::-webkit-details-marker { display: none; }
+.dy-groups summary::after { content: "▾"; float: right; color: var(--ink-3); }
+.dy-groups details[open] summary { border-bottom: 1px solid var(--line); background: var(--seal-soft); }
+
+.table-scroll { overflow-x: auto; }
+
+.ln-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 340px;
+}
+
+.ln-table th,
+.ln-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ln-table thead th { color: var(--ink-3); font-weight: 500; font-size: 12px; }
+.ln-table tbody tr:last-child td { border-bottom: none; }
+.ln-table tr.is-now td { background: var(--seal-soft); color: var(--seal); font-weight: 600; }
+
+.wx-tag {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 13px;
+  margin: 0 2px;
+}
+
+/* ---------- member modal ---------- */
+
+body.modal-open { overflow: hidden; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(34, 31, 26, .45);
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  box-shadow: 0 30px 60px -30px rgba(34, 31, 26, .5);
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.modal-box h2 {
+  font-family: var(--serif);
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: .12em;
+}
+
+.price {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  color: var(--seal);
+  font-size: 15px;
+}
+
+.benefit-list { margin: 0 0 16px; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.benefit-list li { margin: 3px 0; }
+
+.pay-block {
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  background: #fffdf8;
+}
+
+.qr-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qr-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.qr-missing { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+.pay-tip { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.pay-tip b { color: var(--seal); }
+
+.code-block { margin-top: 16px; }
+.code-block label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+
+.code-row { display: flex; gap: 8px; }
+
+.code-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.code-row .btn-main { padding: 10px 22px; font-size: 15px; letter-spacing: .1em; text-indent: .1em; }
+.code-msg { margin: 8px 0 0; font-size: 12.5px; color: var(--seal); }
+.code-msg.ok { color: #2f7d4f; }
+
+.modal-box .fine {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+
+@media (max-width: 620px) {
+  .modal-box { padding: 20px 16px 16px; }
+  .brand { flex-wrap: wrap; }
+}
+
+.member-zone .wx-name { width: 46px; font-size: 14px; white-space: nowrap; }
+.member-zone .wx-tag { font-family: var(--serif); font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -571,6 +788,7 @@ select:focus {
       <h1>子平八字 · 在线排盘</h1>
       <p class="sub">四柱 · 十神 · 藏干 · 五行 · 大运 · 仅供娱乐参考</p>
     </div>
+    <button type="button" id="member-chip" class="member-chip" data-open-member>开通会员</button>
   </div>
 </header>
 
@@ -644,9 +862,40 @@ select:focus {
 </main>
 
 <footer class="site-footer">
-  <p><strong>本站为开源娱乐项目。</strong>所有解读由传统命理规则自动生成，不构成任何医疗、法律、投资或人生建议，请勿据此做重要决策或付费。</p>
+  <p><strong>本站为开源娱乐项目。</strong>所有解读由传统命理规则自动生成，不构成任何医疗、法律、投资或人生建议，请勿据此做重要决策。</p>
+  <p>会员解锁的是工具报告与排版内容，不含任何预测、改运或化解服务。</p>
   <p>命盘只是参考，命由己造，事在人为。</p>
 </footer>
+
+<div id="member-modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="member-title">
+    <button type="button" class="modal-close" data-close-member aria-label="关闭">×</button>
+    <h2 id="member-title">开通会员</h2>
+    <p class="price" id="member-price">¥98 / 年</p>
+    <ul class="benefit-list" id="benefit-list"></ul>
+
+    <div class="pay-block">
+      <div class="qr-wrap">
+        <img id="pay-qr" alt="收款码" width="180" height="180">
+        <div class="qr-missing" id="qr-missing">
+          收款码待上传<br><code>assets/qr.png</code>
+        </div>
+      </div>
+      <p class="pay-tip">扫码付款后，截图发给 <b id="contact-text">客服</b> 领取激活码。<br>激活码一次有效，自激活日起算一年。</p>
+    </div>
+
+    <div class="code-block">
+      <label for="code-input">已有激活码</label>
+      <div class="code-row">
+        <input id="code-input" type="text" placeholder="BAZI-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+        <button type="button" id="code-btn" class="btn-main">激活</button>
+      </div>
+      <p id="code-msg" class="code-msg" hidden></p>
+    </div>
+
+    <p class="fine">会员内容均由程序按传统命理规则生成，仅供娱乐与文化参考，不构成任何建议。</p>
+  </div>
+</div>
 
 <script>
 /*! lunar-javascript v1.7.8 */
@@ -9191,6 +9440,11 @@ select:focus {
 
 </script>
 <script>
+/* 激活码哈希表 —— 由 tools/gen_codes.py 生成，请勿手改 */
+window.MEMBER_CODE_HASHES = [];
+
+</script>
+<script>
 (function () {
   'use strict';
 
@@ -9237,6 +9491,26 @@ select:focus {
     财:   '务实事务与财务往来变多，机会偏实际，宜稳扎稳打。',
     官杀: '责任与压力上升，规矩和边界要守好，注意作息与身体信号。'
   };
+
+  /* ------------------------------------------------------------------ *
+   *  会员配置（上线前改这里：价格、客服、收款码）
+   * ------------------------------------------------------------------ */
+
+  var MEMBER = {
+    price: '98',
+    periodDays: 365,
+    contact: '微信：请替换为你的客服号',
+    qrSrc: 'assets/qr.png',
+    benefits: [
+      '十步大运 × 逐年流年明细表（干支 / 十神 / 空亡）',
+      '每步大运的精确交运日期',
+      '十神分布统计（天干 + 地支本气）',
+      '喜用神与忌神完整推导',
+      '后续新增报告功能自动解锁'
+    ]
+  };
+
+  var LS_KEY = 'bazi_member_until';
 
   /* ------------------------------------------------------------------ *
    *  工具函数
@@ -9308,6 +9582,156 @@ select:focus {
     else xiyong = [I_SHENG[dayWx], I_KE[dayWx]];
 
     return { score: score, label: label, short: short, dayWx: dayWx, xiyong: xiyong };
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  会员：状态、激活、高级报告
+   * ------------------------------------------------------------------ */
+
+  var SS_GROUP = {
+    比肩: '比劫', 劫财: '比劫', 正印: '印', 偏印: '印', 食神: '食伤', 伤官: '食伤',
+    正财: '财', 偏财: '财', 正官: '官杀', 七杀: '官杀'
+  };
+  var SS_KEYS = ['比劫', '印', '食伤', '财', '官杀'];
+
+  function memberUntil() {
+    var v = null;
+    try { v = localStorage.getItem(LS_KEY); } catch (e) { return 0; }
+    var t = v ? Date.parse(v) : 0;
+    return isNaN(t) ? 0 : t;
+  }
+
+  function isMember() { return memberUntil() > Date.now(); }
+
+  function sha256Hex(str) {
+    var data = new TextEncoder().encode(str);
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    });
+  }
+
+  function xiyongSets(strength) {
+    var d = strength.dayWx;
+    var xi, ji, reason;
+    if (strength.short === '身强') {
+      xi = [I_SHENG[d], I_KE[d], KE_ME[d]];
+      ji = [SHENG_ME[d], d];
+      reason = '身强者宜泄、宜克、宜耗，把力量导向输出与实际事务更顺。';
+    } else if (strength.short === '身弱') {
+      xi = [SHENG_ME[d], d];
+      ji = [I_SHENG[d], I_KE[d], KE_ME[d]];
+      reason = '身弱者宜扶、宜助，多借环境与他人的力，不宜再重耗。';
+    } else {
+      xi = [I_SHENG[d], I_KE[d]];
+      ji = [];
+      reason = '中和之局，行运流年的影响相对温和，顺势调候即可。';
+    }
+    return { xi: xi, ji: ji, reason: reason };
+  }
+
+  function advancedCards(ec, yun, dayGan, strength) {
+    var nowYear = new Date().getFullYear();
+    var all = yun.getDaYun();
+
+    /* ---- 逐运流年 ---- */
+    var dyGroups = all.filter(function (d) { return d.getGanZhi(); }).map(function (d) {
+      var cur = nowYear >= d.getStartYear() && nowYear <= d.getEndYear();
+      var rows = d.getLiuNian().map(function (ln) {
+        var gz = ln.getGanZhi();
+        var ss = LunarUtil.SHI_SHEN[dayGan + gz.charAt(0)] || '—';
+        var curLn = ln.getYear() === nowYear;
+        return '<tr' + (curLn ? ' class="is-now"' : '') + '>' +
+          '<td>' + ln.getYear() + '</td>' +
+          '<td>' + ln.getAge() + '</td>' +
+          '<td><b>' + gz + '</b></td>' +
+          '<td>' + esc(ss) + '</td>' +
+          '<td>' + esc(ln.getXunKong()) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      return '<details' + (cur ? ' open' : '') + '>' +
+        '<summary>' + d.getGanZhi() + ' 运 · ' + d.getStartYear() + '–' + d.getEndYear() +
+          '（' + d.getStartAge() + '–' + d.getEndAge() + '岁）' + (cur ? ' · 当前' : '') + '</summary>' +
+        '<div class="table-scroll"><table class="ln-table">' +
+          '<thead><tr><th>流年</th><th>年龄</th><th>干支</th><th>十神</th><th>空亡</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table></div>' +
+      '</details>';
+    }).join('');
+
+    /* ---- 交运日期 ---- */
+    var startSolar = yun.getStartSolar();
+    var jiaoRows = all.filter(function (d) { return d.getGanZhi(); }).map(function (d, i) {
+      var y = startSolar.getYear() + i * 10;
+      var date = y + '-' + pad(startSolar.getMonth()) + '-' + pad(startSolar.getDay());
+      return '<tr><td>' + d.getGanZhi() + '</td><td>' + d.getStartAge() + '岁</td><td>' + date + ' 前后</td></tr>';
+    }).join('');
+
+    /* ---- 十神统计 ---- */
+    var ssList = [
+      ec.getYearShiShenGan(), ec.getMonthShiShenGan(), '日主', ec.getTimeShiShenGan(),
+      ec.getYearShiShenZhi()[0], ec.getMonthShiShenZhi()[0], ec.getDayShiShenZhi()[0], ec.getTimeShiShenZhi()[0]
+    ];
+    var ssCount = { 比劫: 0, 印: 0, 食伤: 0, 财: 0, 官杀: 0 };
+    ssList.forEach(function (s) {
+      var g = SS_GROUP[s];
+      if (g) ssCount[g]++;
+    });
+    var ssMax = Math.max.apply(null, SS_KEYS.map(function (k) { return ssCount[k]; })) || 1;
+    var ssBars = SS_KEYS.map(function (k) {
+      return '<div class="wx-row">' +
+        '<span class="wx-name">' + k + '</span>' +
+        '<span class="wx-bar"><i style="width:' + (ssCount[k] / ssMax * 100) + '%;background:#a8341f"></i></span>' +
+        '<span class="wx-count">' + ssCount[k] + '</span>' +
+      '</div>';
+    }).join('');
+
+    /* ---- 喜忌 ---- */
+    var sets = xiyongSets(strength);
+    var tag = function (w, cls) {
+      return '<span class="wx-tag ' + cls + '" style="border-color:' + WX_COLOR[w] + ';color:' + WX_COLOR[w] + '">' + w + '</span>';
+    };
+    var xiTags = sets.xi.map(function (w) { return tag(w, 'xi'); }).join(' ');
+    var jiTags = sets.ji.length ? sets.ji.map(function (w) { return tag(w, 'ji'); }).join(' ') : '<span class="muted">无</span>';
+
+    return '' +
+      '<section class="card">' +
+        '<h2>大运流年明细 <span class="muted">· 会员</span></h2>' +
+        '<div class="dy-groups">' + dyGroups + '</div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>交运日期 <span class="muted">· 会员</span></h2>' +
+        '<div class="table-scroll"><table class="ln-table">' +
+          '<thead><tr><th>大运</th><th>起运年龄</th><th>交运时间</th></tr></thead>' +
+          '<tbody>' + jiaoRows + '</tbody>' +
+        '</table></div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>十神分布 <span class="muted">· 会员</span></h2>' +
+        ssBars +
+        '<div class="wx-summary">按四处天干与四处地支本气统计，日主本身计为比肩。某一类偏多时，对应的行事风格也会更突出。</div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<h2>喜用与忌神 <span class="muted">· 会员</span></h2>' +
+        '<p><b>喜用</b>：' + xiTags + '</p>' +
+        '<p><b>忌神</b>：' + jiTags + '</p>' +
+        '<p class="fine">' + sets.reason + '以上为按日主强弱推导的简化结论，仅供娱乐参考。</p>' +
+      '</section>';
+  }
+
+  function memberZone(inner) {
+    var locked = !isMember();
+    return '<div class="member-zone' + (locked ? ' locked' : '') + '" id="member-zone">' + inner +
+      '<div class="member-overlay">' +
+        '<div class="overlay-inner">' +
+          '<p class="overlay-title">会员内容</p>' +
+          '<p class="overlay-desc">逐运流年明细、交运日期、十神分布与喜忌推导</p>' +
+          '<button type="button" class="btn-main btn-member" data-open-member>开通会员 ¥' + MEMBER.price + ' / 年</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   /* ------------------------------------------------------------------ *
@@ -9450,7 +9874,8 @@ select:focus {
         '<p class="fine">以上内容由传统命理规则自动生成，仅供娱乐与文化参考，不构成任何医疗、法律、投资或人生建议。命由己造，事在人为。</p>' +
       '</section>';
 
-    return overview + pillars + wxCard + dyCard + comment;
+    return overview + pillars + wxCard + dyCard + comment +
+      memberZone(advancedCards(ec, yun, dayGan, strength));
   }
 
   function meta(k, v) {
@@ -9577,6 +10002,110 @@ select:focus {
     errorEl.hidden = false;
     resultEl.hidden = true;
   }
+
+  /* ------------------------------------------------------------------ *
+   *  会员弹窗与激活
+   * ------------------------------------------------------------------ */
+
+  var modal = $('#member-modal');
+  var codeInput = $('#code-input');
+  var codeBtn = $('#code-btn');
+  var codeMsgEl = $('#code-msg');
+
+  function openMember() {
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (codeInput) codeInput.focus();
+  }
+
+  function closeMember() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function codeMsg(text, ok) {
+    codeMsgEl.textContent = text;
+    codeMsgEl.hidden = false;
+    codeMsgEl.classList.toggle('ok', !!ok);
+  }
+
+  function refreshMemberUI() {
+    var zone = $('#member-zone');
+    if (zone) zone.classList.toggle('locked', !isMember());
+    renderChip();
+  }
+
+  function renderChip() {
+    var chip = $('#member-chip');
+    if (!chip) return;
+    if (isMember()) {
+      var days = Math.ceil((memberUntil() - Date.now()) / 864e5);
+      chip.textContent = '会员 · 剩 ' + days + ' 天';
+      chip.classList.add('is-member');
+    } else {
+      chip.textContent = '开通会员';
+      chip.classList.remove('is-member');
+    }
+  }
+
+  function submitCode() {
+    var v = (codeInput.value || '').trim().toUpperCase();
+    codeMsgEl.hidden = true;
+    if (!v) return codeMsg('请输入激活码。', false);
+    if (!(window.crypto && window.crypto.subtle)) {
+      return codeMsg('当前环境不支持激活，请通过 https 页面操作。', false);
+    }
+    sha256Hex(v).then(function (h) {
+      var list = window.MEMBER_CODE_HASHES || [];
+      if (list.indexOf(h) === -1) return codeMsg('激活码无效，请核对后重试。', false);
+      var until = new Date(Date.now() + MEMBER.periodDays * 864e5);
+      try {
+        localStorage.setItem(LS_KEY, until.toISOString());
+      } catch (e) {
+        return codeMsg('浏览器禁止本地存储，激活失败。', false);
+      }
+      codeMsg('激活成功，有效期至 ' + until.toLocaleDateString('zh-CN'), true);
+      refreshMemberUI();
+      setTimeout(closeMember, 1200);
+    }).catch(function () {
+      codeMsg('激活失败，请重试。', false);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open-member]')) { openMember(); return; }
+    if (e.target.closest('[data-close-member]') || e.target === modal) closeMember();
+  });
+
+  if (codeBtn) codeBtn.addEventListener('click', submitCode);
+  if (codeInput) {
+    codeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitCode(); }
+    });
+  }
+
+  (function initMemberUI() {
+    var priceEl = $('#member-price');
+    if (priceEl) priceEl.textContent = '¥' + MEMBER.price + ' / 年';
+    var contactEl = $('#contact-text');
+    if (contactEl) contactEl.textContent = MEMBER.contact;
+    var listEl = $('#benefit-list');
+    if (listEl) {
+      listEl.innerHTML = MEMBER.benefits.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+    }
+    var qr = $('#pay-qr');
+    var qrMissing = $('#qr-missing');
+    if (qr && qrMissing) {
+      if (!MEMBER.qrSrc) {
+        qr.hidden = true;
+      } else {
+        qr.addEventListener('load', function () { qrMissing.hidden = true; });
+        qr.addEventListener('error', function () { qr.hidden = true; qrMissing.hidden = false; });
+        qr.src = MEMBER.qrSrc;
+      }
+    }
+    renderChip();
+  })();
 
   /* 默认填一个示例日期，方便首次打开就能试 */
   dateInput.value = '1990-05-15';

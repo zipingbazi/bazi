@@ -17,6 +17,7 @@
       <h1>子平八字 · 在线排盘</h1>
       <p class="sub">四柱 · 十神 · 藏干 · 五行 · 大运 · 仅供娱乐参考</p>
     </div>
+    <button type="button" id="member-chip" class="member-chip" data-open-member>开通会员</button>
   </div>
 </header>
 
@@ -90,11 +91,43 @@
 </main>
 
 <footer class="site-footer">
-  <p><strong>本站为开源娱乐项目。</strong>所有解读由传统命理规则自动生成，不构成任何医疗、法律、投资或人生建议，请勿据此做重要决策或付费。</p>
+  <p><strong>本站为开源娱乐项目。</strong>所有解读由传统命理规则自动生成，不构成任何医疗、法律、投资或人生建议，请勿据此做重要决策。</p>
+  <p>会员解锁的是工具报告与排版内容，不含任何预测、改运或化解服务。</p>
   <p>命盘只是参考，命由己造，事在人为。</p>
 </footer>
 
+<div id="member-modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="member-title">
+    <button type="button" class="modal-close" data-close-member aria-label="关闭">×</button>
+    <h2 id="member-title">开通会员</h2>
+    <p class="price" id="member-price">¥98 / 年</p>
+    <ul class="benefit-list" id="benefit-list"></ul>
+
+    <div class="pay-block">
+      <div class="qr-wrap">
+        <img id="pay-qr" alt="收款码" width="180" height="180">
+        <div class="qr-missing" id="qr-missing">
+          收款码待上传<br><code>assets/qr.png</code>
+        </div>
+      </div>
+      <p class="pay-tip">扫码付款后，截图发给 <b id="contact-text">客服</b> 领取激活码。<br>激活码一次有效，自激活日起算一年。</p>
+    </div>
+
+    <div class="code-block">
+      <label for="code-input">已有激活码</label>
+      <div class="code-row">
+        <input id="code-input" type="text" placeholder="BAZI-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+        <button type="button" id="code-btn" class="btn-main">激活</button>
+      </div>
+      <p id="code-msg" class="code-msg" hidden></p>
+    </div>
+
+    <p class="fine">会员内容均由程序按传统命理规则生成，仅供娱乐与文化参考，不构成任何建议。</p>
+  </div>
+</div>
+
 <script src="lib/lunar.js"></script>
+<script src="assets/member-codes.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
