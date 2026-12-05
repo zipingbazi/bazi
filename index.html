@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子平八字 · 在线排盘</title>
+<meta name="description" content="免费开源的八字排盘工具：四柱、十神、藏干、纳音、五行、大运、流年。仅供娱乐参考。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a8341f'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff8f1' font-family='serif'%3E%E5%91%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="seal" aria-hidden="true">命</span>
+    <div class="brand-text">
+      <h1>子平八字 · 在线排盘</h1>
+      <p class="sub">四柱 · 十神 · 藏干 · 五行 · 大运 · 仅供娱乐参考</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="card form-card" aria-labelledby="form-title">
+    <h2 id="form-title" class="card-title">输入生辰</h2>
+    <form id="bazi-form" novalidate>
+
+      <div class="field-row">
+        <div class="field">
+          <label>历法</label>
+          <div class="segmented" role="radiogroup" aria-label="历法">
+            <label><input type="radio" name="calendar" value="solar" checked><span>公历</span></label>
+            <label><input type="radio" name="calendar" value="lunar"><span>农历</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>性别</label>
+          <div class="segmented" role="radiogroup" aria-label="性别">
+            <label><input type="radio" name="gender" value="male" checked><span>男 · 乾造</span></label>
+            <label><input type="radio" name="gender" value="female"><span>女 · 坤造</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field" id="solar-date-field">
+          <label for="birth-date">出生日期<span class="hint">（公历）</span></label>
+          <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31">
+        </div>
+        <div class="field" id="lunar-date-field" hidden>
+          <label>出生日期<span class="hint">（农历）</span></label>
+          <div class="triple">
+            <input id="lunar-year" type="number" min="1900" max="2100" placeholder="年" inputmode="numeric" aria-label="农历年">
+            <select id="lunar-month" aria-label="农历月"></select>
+            <select id="lunar-day" aria-label="农历日"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="birth-time">出生时间</label>
+          <input id="birth-time" type="time" value="12:00">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="sect">晚子时（23:00–24:00）日柱</label>
+          <select id="sect">
+            <option value="2" selected>算当天（流派二 · 默认）</option>
+            <option value="1">算次日（流派一）</option>
+          </select>
+        </div>
+        <div class="field" id="leap-field" hidden>
+          <label class="inline-check"><input type="checkbox" id="leap"> 该月为闰月</label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-main">排 盘</button>
+        <p class="form-note">时辰未知可留空，默认按 12:00 计；年柱以立春为界，月柱以节气为界。</p>
+      </div>
+
+    </form>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="result" class="result" hidden></section>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>本站为开源娱乐项目。</strong>所有解读由传统命理规则自动生成，不构成任何医疗、法律、投资或人生建议，请勿据此做重要决策或付费。</p>
+  <p>命盘只是参考，命由己造，事在人为。</p>
+</footer>
+
+<script src="lib/lunar.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

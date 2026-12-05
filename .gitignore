@@ -1,0 +1,4 @@
+node_modules/
+_shot*.png
+_shot*.html
+_*.mjs
